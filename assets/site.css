@@ -213,3 +213,25 @@ h1.title{font:700 clamp(30px,4.4vw,60px)/1.05 var(--f);letter-spacing:-.04em;mar
 .model-foot .btn{pointer-events:auto}
 .model-hint{font-size:13px;font-weight:500;color:color-mix(in srgb,var(--on-lime) 72%,transparent)}
 @media (max-width:760px){.model-tile{min-height:0;aspect-ratio:1/1}}
+
+/* Галерея кейсу: картки за форматом файлу */
+.gallery{grid-column:1/-1;padding-inline:4px}
+.gallery .media-item{gap:10px;min-width:0}
+.gallery .media-item img,.gallery .media-item video{display:block;width:100%;height:auto;object-fit:cover;background:var(--tile)}
+.gallery .media-item:not(.no-r) img,.gallery .media-item:not(.no-r) video{aspect-ratio:var(--r)}
+.gallery figcaption{font-size:14px;padding-inline:2px}
+.gallery figcaption .label{font-size:11px}
+.g-masonry{columns:4 220px;column-gap:var(--gap)}
+.g-masonry .media-item{break-inside:avoid;margin-bottom:22px}
+.g-rows{display:flex;flex-wrap:wrap;gap:22px var(--gap)}
+.g-rows .media-item{flex:var(--r,1) 1 calc(var(--r,1) * 250px)}
+.g-rows::after{content:"";flex:10 1 0}
+.g-groups .grp{margin-bottom:28px}
+.g-groups .grp h3{margin:0 0 12px;padding-inline:2px;color:var(--muted)}
+.grp-items{display:grid;gap:22px var(--gap);grid-template-columns:repeat(auto-fill,minmax(var(--min,220px),1fr))}
+.grp-st .grp-items{--min:190px}.grp-po .grp-items{--min:230px}.grp-sq .grp-items{--min:250px}.grp-ho .grp-items{--min:380px}
+@media (max-width:640px){
+  .g-rows .media-item{flex-basis:calc(var(--r,1) * 150px)}
+  .g-masonry{columns:2}
+  .grp-st .grp-items,.grp-po .grp-items{--min:140px}.grp-sq .grp-items{--min:150px}.grp-ho .grp-items{--min:100%}
+}
