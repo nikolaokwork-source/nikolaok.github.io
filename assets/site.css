@@ -247,3 +247,5 @@ h1.title{font:700 clamp(30px,4.4vw,60px)/1.05 var(--f);letter-spacing:-.04em;mar
 .rv{opacity:0;transform:translateY(28px)}
 .rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.gallery .media-item img,.gallery .media-item video{transition:none}}
+img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+video::-internal-media-controls-download-button{display:none}

@@ -96,3 +96,12 @@
     });
   }
 })();
+
+// Захист від простого завантаження: без пункту «Зберегти» в меню, без перетягування, без кнопки в плеєрі
+(function () {
+  function guard(v) { v.setAttribute("controlslist", "nodownload noremoteplayback"); v.disablePictureInPicture = true; }
+  document.querySelectorAll("video").forEach(guard);
+  var isMedia = function (t) { return t && t.closest && t.closest("video, img, picture, .vwrap, .media-item, model-viewer"); };
+  document.addEventListener("contextmenu", function (e) { if (isMedia(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (isMedia(e.target)) e.preventDefault(); });
+})();
