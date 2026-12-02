@@ -57,4 +57,42 @@
   // Обкладинки-відео не крутяться, якщо людина просить менше руху
   if (matchMedia("(prefers-reduced-motion: reduce)").matches)
     document.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Відео в галереї кейсу: грають без звуку, коли видно на екрані
+  var autos = document.querySelectorAll("video[data-auto]");
+  if ("IntersectionObserver" in window && autos.length) {
+    var vio = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && !calm && !v.dataset.user) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!en.isIntersecting) v.pause();
+      });
+    }, { rootMargin: "150px 0px", threshold: 0.15 });
+    autos.forEach(function (v) { vio.observe(v); });
+  }
+  // Кнопка звуку: вмикає звук і елементи керування в одному відео, решта лишаються тихими
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".snd");
+    if (!b) return;
+    var v = b.parentNode.querySelector("video");
+    var on = v.muted;
+    autos.forEach(function (o) { if (o !== v && !o.muted) { o.muted = true; var ob = o.parentNode.querySelector(".snd"); if (ob) { ob.setAttribute("aria-pressed", "false"); ob.firstChild.textContent = "🔇"; ob.setAttribute("aria-label", "Увімкнути звук"); } } });
+    v.muted = !on; v.controls = on; if (on) { v.dataset.user = "1"; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    b.setAttribute("aria-pressed", String(on)); b.firstChild.textContent = on ? "🔊" : "🔇"; b.setAttribute("aria-label", on ? "Вимкнути звук" : "Увімкнути звук");
+  });
+
+  // Плавна поява карток при прокрутці (лише тих, що нижче екрана)
+  if (!calm && "IntersectionObserver" in window) {
+    var items = document.querySelectorAll("article .tile, .gallery .media-item, .board > .tile.num");
+    var rio = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    var k = 0;
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add("rv"); el.style.setProperty("--d", (k++ % 4) * 70 + "ms"); rio.observe(el);
+    });
+  }
 })();

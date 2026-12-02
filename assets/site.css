@@ -235,3 +235,15 @@ h1.title{font:700 clamp(30px,4.4vw,60px)/1.05 var(--f);letter-spacing:-.04em;mar
   .g-masonry{columns:2}
   .grp-st .grp-items,.grp-po .grp-items{--min:140px}.grp-sq .grp-items{--min:150px}.grp-ho .grp-items{--min:100%}
 }
+/* Відео в галереї: автовідтворення без звуку, кнопка звуку */
+.vwrap{position:relative}
+.vwrap .snd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:999px;border:0;background:rgba(16,16,18,.62);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.85;transition:opacity .2s,transform .2s}
+.vwrap .snd:hover{opacity:1;transform:scale(1.06)}
+.vwrap .snd[aria-pressed="true"]{background:var(--lime);color:#101012;bottom:auto;top:10px}
+.vwrap .snd:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gallery .media-item img,.gallery .media-item video{transition:transform .5s ease}
+@media (hover:hover){.gallery .media-item:hover img,.gallery .media-item:hover video{transform:scale(1.015)}}
+/* Поява при прокрутці */
+.rv{opacity:0;transform:translateY(28px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.gallery .media-item img,.gallery .media-item video{transition:none}}
