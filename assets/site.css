@@ -249,3 +249,5 @@ h1.title{font:700 clamp(30px,4.4vw,60px)/1.05 var(--f);letter-spacing:-.04em;mar
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.gallery .media-item img,.gallery .media-item video{transition:none}}
 img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 video::-internal-media-controls-download-button{display:none}
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video:not([controls])::-webkit-media-controls{display:none!important}
